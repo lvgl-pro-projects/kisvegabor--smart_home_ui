@@ -1,0 +1,33 @@
+set(LV_EDITOR_PROJECT_SOURCES)
+list(
+  APPEND
+  LV_EDITOR_PROJECT_SOURCES
+  ${CMAKE_CURRENT_LIST_DIR}/components/dimmer_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/icon_btn_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/labeled_icon_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/lamp_cell_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/room_item_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/rooms/room_bedroom_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/rooms/room_holle_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/rooms/room_kitchen_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/rooms/room_room1_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/rooms/room_room2_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/section_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/window_control_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/fonts/montserrat_12_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/fonts/montserrat_14_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/fonts/montserrat_18_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/fonts/montserrat_22_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_arrow_down_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_arrow_up_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_back_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_chevron_down_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_chevron_up_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_lightbulb_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_moon_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_power_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_snowflake_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_sun_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/screens/home_screen_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/smart_home_demo_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/smart_home_demo.c)

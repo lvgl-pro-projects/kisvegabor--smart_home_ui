@@ -1,0 +1,166 @@
+<!--
+ @title Holle room tab
+ @brief Full dashboard for the entry hall — Themperature, Lights, Jalousie, Wall Socket.
+
+ Dropped into a `<lv_tabview-tab>` on the home screen. The four control
+ sections match the reference mock and bind to the global subjects in
+ `globals.xml`.
+-->
+<component>
+	<previews>
+		<preview style_bg_color="0x333" width="800" height="480" />
+	</previews>
+	<view
+		width="100%"
+		height="content"
+		flex_flow="column"
+		style_pad_left="22"
+		style_pad_right="22"
+		style_pad_top="14"
+		style_pad_bottom="14"
+		style_pad_row="10"
+		style_bg_opa="0%"
+		style_border_width="0"
+	>
+		<!-- =============== Themperature section =============== -->
+		<section title="Themperature" subtitle="18°C">
+			<section-content name="temperature">
+				<!-- Thermostat + Fan dimmers side by side -->
+				<lv_obj
+					width="100%"
+					height="content"
+					style_bg_opa="0%"
+					style_border_width="0"
+					style_pad_all="0"
+					flex_flow="row"
+					style_pad_column="18"
+				>
+					<dimmer flex_grow="1" title="Thermostat" subject="subject_thermostat" unit="°C" min="0" max="40" />
+					<dimmer flex_grow="1" title="Fan" subject="subject_fan" unit="" min="0" max="10" />
+				</lv_obj>
+
+				<!-- Mode buttons + Heating/Frost cells -->
+				<lv_obj
+					width="100%"
+					height="content"
+					style_bg_opa="0%"
+					style_border_width="0"
+					style_pad_all="0"
+					flex_flow="row"
+					style_pad_column="18"
+				>
+					<lv_obj
+						flex_grow="1"
+						height="content"
+						flex_flow="column"
+						style_pad_row="4"
+						style_bg_opa="0%"
+						style_border_width="0"
+						style_pad_all="0"
+					>
+						<lv_label text="Mode">
+							<style name="style_caption" />
+						</lv_label>
+						<lv_obj
+							width="content"
+							height="content"
+							flex_flow="row"
+							style_pad_column="10"
+							style_bg_opa="0%"
+							style_border_width="0"
+							style_pad_all="0"
+						>
+							<icon_btn src="img_power" />
+							<icon_btn src="img_sun" />
+							<icon_btn src="img_moon" />
+						</lv_obj>
+					</lv_obj>
+
+					<lv_obj
+						flex_grow="1"
+						height="content"
+						flex_flow="row"
+						style_pad_column="24"
+						style_bg_opa="0%"
+						style_border_width="0"
+						style_pad_all="0"
+					>
+						<labeled_icon label="Heating" src="img_sun" tint="#color_orange" />
+						<labeled_icon label="Frost" src="img_snowflake" tint="#color_accent" />
+					</lv_obj>
+				</lv_obj>
+			</section-content>
+		</section>
+
+		<!-- =============== Lights section =============== -->
+		<section title="Lights">
+			<section-content name="lights">
+				<lv_obj
+					width="100%"
+					height="content"
+					style_bg_opa="0%"
+					style_border_width="0"
+					style_pad_all="0"
+					flex_flow="row"
+					style_pad_column="18"
+				>
+					<dimmer flex_grow="1" title="Dimmer 1" subject="subject_dimmer1" unit="%" min="0" max="100" />
+					<dimmer flex_grow="1" title="Dimmer 2" subject="subject_dimmer2" unit="%" min="0" max="100" />
+				</lv_obj>
+
+				<lv_obj
+					width="100%"
+					height="content"
+					style_bg_opa="0%"
+					style_border_width="0"
+					style_pad_all="0"
+					flex_flow="row"
+					style_pad_column="16"
+				>
+					<lamp_cell label="Lamp 1" ref_value="0" />
+					<lamp_cell label="Lamp 2" ref_value="1" />
+					<lamp_cell label="Lamp 3" ref_value="2" />
+					<lamp_cell label="Lamp 3" ref_value="3" />
+				</lv_obj>
+			</section-content>
+		</section>
+
+		<!-- =============== Jalousie section =============== -->
+		<section title="Jalousie">
+			<section-content name="jalousie">
+				<lv_obj
+					width="100%"
+					height="content"
+					style_bg_opa="0%"
+					style_border_width="0"
+					style_pad_all="0"
+					flex_flow="row"
+					style_pad_column="40"
+				>
+					<window_control title="Window 1" />
+					<window_control title="Window 2" />
+				</lv_obj>
+			</section-content>
+		</section>
+
+		<!-- =============== Wall Socket section =============== -->
+		<section title="Wall Socket">
+			<section-content name="wall_socket">
+				<lv_obj
+					width="100%"
+					height="content"
+					style_bg_opa="0%"
+					style_border_width="0"
+					style_pad_all="0"
+					flex_flow="row"
+					style_pad_column="16"
+				>
+					<labeled_icon label="Socket 1" src="img_power" tint="#color_purple" checked="true" />
+					<labeled_icon label="Socket 2" src="img_power" tint="#color_purple" checked="true" />
+					<labeled_icon label="Socket 3" src="img_power" tint="#color_purple" checked="true" />
+					<labeled_icon label="Socket 3" src="img_power" tint="#color_purple" checked="true" />
+				</lv_obj>
+			</section-content>
+		</section>
+	</view>
+</component>

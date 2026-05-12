@@ -1,0 +1,46 @@
+<!--
+ @title Room list item
+ @brief Single clickable row in the left "Floor 1" navigation list.
+
+ The row is an `lv_button` with two scoped styles: `style_room_item` for the
+ resting dark-panel look and `style_room_item_checked` applied with
+ `selector="checked"` so the row paints accent blue while the widget is
+ checked. The caller activates the highlight with `checked="true"` on the
+ `<room_item>` instance — see the "Holle" row in `home_screen.xml`.
+-->
+<component>
+	<styles>
+		<!-- Resting appearance: matches the dark side panel. -->
+		<style name="style_room_item"
+			bg_color="#color_panel"
+			bg_opa="100%"
+			radius="0"
+			border_width="0"
+			outline_width="0"
+			shadow_width="0"
+			pad_left="22"
+			text_color="#color_white"
+			text_font="montserrat_18"
+		/>
+
+		<!-- Highlight applied on top when the row is in the checked state. -->
+		<style name="style_room_item_checked"
+			bg_color="#color_accent"
+			bg_opa="100%"
+		/>
+	</styles>
+
+	<api>
+		<prop name="text" type="string" default="Room" />
+	</api>
+
+	<view extends="lv_button"
+		width="100%"
+		height="48"
+	>
+		<style name="style_room_item" />
+		<style name="style_room_item_checked" selector="checked" />
+
+		<lv_label align="left_mid" text="$text" />
+	</view>
+</component>

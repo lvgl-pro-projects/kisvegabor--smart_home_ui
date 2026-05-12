@@ -1,0 +1,72 @@
+<!--
+ @title Smart-home palette, shared assets, and shared styles
+ @brief Color tokens, font sizes, image registry, and one shared text style.
+
+ The palette captures every named color used by the dashboard; individual
+ components reference these consts instead of repeating hex literals. Styles
+ that are used by only one component live in that component's own file —
+ only the small `style_caption` text style is shared widely enough to warrant
+ staying here.
+-->
+<globals>
+	<fonts>
+		<!-- Per-size Montserrat bin fonts baked to C arrays (as_file="false").
+		     bpp=4 keeps anti-aliased glyphs crisp on the dark background; the
+		     ASCII range plus the degree sign covers every string on the dashboard
+		     (°C in the Themperature header / Thermostat unit). Medium is used for
+		     captions and section titles; Regular carries body and list text. -->
+		<bin name="montserrat_12" as_file="false" bpp="4" src_path="fonts/Montserrat-Medium.ttf"  size="12" range="0x20-0x7f" symbols="°" />
+		<bin name="montserrat_14" as_file="false" bpp="4" src_path="fonts/Montserrat-Regular.ttf" size="14" range="0x20-0x7f" symbols="°" />
+		<bin name="montserrat_18" as_file="false" bpp="4" src_path="fonts/Montserrat-Regular.ttf" size="18" range="0x20-0x7f" symbols="°" />
+		<bin name="montserrat_22" as_file="false" bpp="4" src_path="fonts/Montserrat-Medium.ttf"  size="22" range="0x20-0x7f" symbols="°" />
+	</fonts>
+
+	<images>
+		<!-- Lucide icons rasterized to 20x20 white-on-transparent PNGs and baked
+		     to C arrays (<data>) so no filesystem is required at runtime. Each
+		     entry registers a name that widgets reference via src="img_*". -->
+		<data name="img_back"          src_path="images/back.png"          color_format="argb8888" />
+		<data name="img_chevron_down"  src_path="images/chevron_down.png"  color_format="argb8888" />
+		<data name="img_chevron_up"    src_path="images/chevron_up.png"    color_format="argb8888" />
+		<data name="img_arrow_up"      src_path="images/arrow_up.png"      color_format="argb8888" />
+		<data name="img_arrow_down"    src_path="images/arrow_down.png"    color_format="argb8888" />
+		<data name="img_power"         src_path="images/power.png"         color_format="argb8888" />
+		<data name="img_sun"           src_path="images/sun.png"           color_format="argb8888" />
+		<data name="img_moon"          src_path="images/moon.png"          color_format="argb8888" />
+		<data name="img_snowflake"     src_path="images/snowflake.png"     color_format="argb8888" />
+		<data name="img_lightbulb"     src_path="images/lightbulb.png"     color_format="argb8888" />
+	</images>
+
+	<subjects>
+		<!-- Slider values: each dimmer binds to its own int subject. -->
+		<int name="subject_thermostat" value="20" />
+		<int name="subject_fan"        value="0" />
+		<int name="subject_dimmer1"    value="60" />
+		<int name="subject_dimmer2"    value="100" />
+
+		<!-- Which lamp is currently on. Lamp N is checked when subject_lamp == N. -->
+		<int name="subject_lamp"       value="3" />
+	</subjects>
+
+	<consts>
+		<!-- Palette eye-dropped from the reference dashboard mock. -->
+		<color name="color_bg"     value="0x2d313e" />
+		<color name="color_panel"  value="0x232631" />
+		<color name="color_btn"    value="0x383c49" />
+		<color name="color_track"  value="0x575c6c" />
+		<color name="color_accent" value="0x0f86d7" />
+		<color name="color_orange" value="0xed7d31" />
+		<color name="color_teal"   value="0x1fa6a6" />
+		<color name="color_purple" value="0x6e45a8" />
+		<color name="color_red"    value="0xe74c3c" />
+		<color name="color_muted"  value="0xa6acbf" />
+		<color name="color_white"  value="0xffffff" />
+	</consts>
+
+	<styles>
+		<!-- Small label shown above sliders, button rows, and labeled cells.
+		     Shared by dimmer, labeled_icon, window_control, and the Mode caption
+		     in home_screen.xml. -->
+		<style name="style_caption" text_color="#color_muted" text_font="montserrat_12" />
+	</styles>
+</globals>

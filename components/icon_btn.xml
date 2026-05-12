@@ -1,0 +1,43 @@
+<!--
+ @title Round icon button
+ @brief Dark circular button that paints a chosen tint color when checked.
+
+ A `lv_button` with the local `style_round_btn` for the resting look and a
+ state-suffixed `style_bg_color-checked="$tint"` to switch to the per-instance
+ accent color while the widget is checked. One component now covers every icon
+ button on the dashboard — Mode buttons (never checked, tint irrelevant), lamps
+ (orange tint + checked when on), sockets (purple), frost (blue), jalousie
+ arrows (teal + always checked). Hosts a centered PNG icon registered in
+ `globals.xml`.
+-->
+<component>
+	<styles>
+		<!-- Round dark button base, scoped to this component. -->
+		<style name="style_round_btn"
+			bg_color="#color_btn"
+			bg_opa="100%"
+			radius="9999"
+			border_width="0"
+			outline_width="0"
+			shadow_width="0"
+			pad_all="0"
+			text_color="#color_white"
+		/>
+	</styles>
+
+	<api>
+		<prop name="src"  type="image" default="img_power" />
+		<prop name="size" type="int"   default="36" />
+		<prop name="tint" type="color" default="#color_orange" />
+	</api>
+
+	<view extends="lv_button"
+		width="$size"
+		height="$size"
+		style_bg_color-checked="$tint"
+	>
+		<style name="style_round_btn" />
+
+		<lv_image align="center" src="$src" />
+	</view>
+</component>

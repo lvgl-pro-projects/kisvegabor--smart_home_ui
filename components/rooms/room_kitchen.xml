@@ -1,0 +1,71 @@
+<!--
+ @title Kitchen room tab
+ @brief Dummy layout — kitchen-focused Lights + Wall Socket sections.
+
+ Dropped into a `<lv_tabview-tab>` on the home screen. Controls share the same
+ global subjects as the other rooms — this is a demo stub, not a per-room
+ control model.
+-->
+<component>
+	<previews>
+		<preview style_bg_color="0x333" width="800" height="480" />
+	</previews>
+	<view
+		width="100%"
+		height="content"
+		flex_flow="column"
+		style_pad_left="22"
+		style_pad_right="22"
+		style_pad_top="14"
+		style_pad_bottom="14"
+		style_pad_row="10"
+		style_bg_opa="0%"
+		style_border_width="0"
+	>
+		<section title="Lights">
+			<section-content name="lights">
+				<dimmer
+					title="Counter"
+					subject="subject_dimmer1"
+					unit="%"
+					min="0"
+					max="100"
+				/>
+
+				<lv_obj
+					width="100%"
+					height="content"
+					style_bg_opa="0%"
+					style_border_width="0"
+					style_pad_all="0"
+					flex_flow="row"
+					style_pad_column="16"
+				>
+					<lamp_cell label="Spot 1" ref_value="10" />
+					<lamp_cell label="Spot 2" ref_value="11" />
+					<lamp_cell label="Hood" ref_value="12" />
+					<lamp_cell label="Pantry" ref_value="13" />
+				</lv_obj>
+			</section-content>
+		</section>
+
+		<section title="Wall Socket">
+			<section-content name="wall_socket">
+				<lv_obj
+					width="100%"
+					height="content"
+					style_bg_opa="0%"
+					style_border_width="0"
+					style_pad_all="0"
+					flex_flow="row"
+					style_pad_column="16"
+				>
+					<labeled_icon label="Kettle" src="img_power" tint="#color_purple" checked="true" />
+					<labeled_icon label="Oven" src="img_power" tint="#color_purple" checked="true" />
+					<labeled_icon label="Fridge" src="img_power" tint="#color_purple" checked="true" />
+					<labeled_icon label="Toaster" src="img_power" tint="#color_purple" />
+				</lv_obj>
+			</section-content>
+		</section>
+	</view>
+</component>

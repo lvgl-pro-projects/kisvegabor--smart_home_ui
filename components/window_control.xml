@@ -1,0 +1,43 @@
+<!--
+ @title Jalousie window control
+ @brief Caption + four teal arrow buttons for raising/lowering a jalousie.
+
+ Two of these sit side by side under the Jalousie section. The button row is
+ `up_fast / down_fast / up_step / down_step`. Each arrow is an `icon_btn` with
+ the teal tint pre-set and `checked="true"`, so all four read as permanently
+ lit, matching the reference mock.
+-->
+<component>
+	<api>
+		<prop name="title" type="string" default="Window" />
+	</api>
+
+	<view extends="lv_obj"
+		width="content"
+		height="content"
+		flex_flow="column"
+		style_pad_row="6"
+		style_bg_opa="0%"
+		style_border_width="0"
+		style_pad_all="0"
+	>
+		<lv_label text="$title">
+			<style name="style_caption" />
+		</lv_label>
+
+		<lv_obj
+			width="content"
+			height="content"
+			flex_flow="row"
+			style_pad_column="8"
+			style_bg_opa="0%"
+			style_border_width="0"
+			style_pad_all="0"
+		>
+			<icon_btn src="img_arrow_up"     tint="#color_teal" checked="true" />
+			<icon_btn src="img_arrow_down"   tint="#color_teal" checked="true" />
+			<icon_btn src="img_chevron_up"   tint="#color_teal" checked="true" />
+			<icon_btn src="img_chevron_down" tint="#color_teal" checked="true" />
+		</lv_obj>
+	</view>
+</component>

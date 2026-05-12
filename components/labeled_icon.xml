@@ -1,0 +1,41 @@
+<!--
+ @title Labeled icon cell
+ @brief Small caption above a round icon button — the unified lamp/socket/frost cell.
+
+ Stacks a `style_caption` label on top of an `icon_btn`. `tint` picks the
+ highlight color used when `checked="true"` is set on the instance; this lets
+ the same component render every "labeled tappable" on the dashboard:
+
+   - Lamps   → `tint="#color_orange"`
+   - Sockets → `tint="#color_purple"`
+   - Heating → `tint="#color_orange"`
+   - Frost   → `tint="#color_accent"` (blue)
+
+ The cell sizes to its content, so captions of different widths
+ ("Lamp 1" vs "Heating") sit nicely side by side.
+-->
+<component>
+	<api>
+		<prop name="label"   type="string" default="Item" />
+		<prop name="src"     type="image"  default="img_lightbulb" />
+		<prop name="tint"    type="color"  default="#color_orange" />
+		<prop name="checked" type="bool"   default="false" />
+	</api>
+
+	<view extends="lv_obj"
+		width="content"
+		height="content"
+		flex_flow="column"
+		style_flex_main_place="space_between"
+		style_flex_cross_place="center"
+		style_bg_opa="0%"
+		style_border_width="0"
+		style_pad_all="0"
+	>
+		<lv_label text="$label">
+			<style name="style_caption" />
+		</lv_label>
+
+		<icon_btn src="$src" tint="$tint" checked="$checked" />
+	</view>
+</component>

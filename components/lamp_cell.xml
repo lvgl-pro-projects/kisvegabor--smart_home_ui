@@ -1,0 +1,58 @@
+<!--
+ @title Lamp cell with bound state
+ @brief Labeled lamp button whose `checked` state binds to `subject_lamp`.
+
+ Inline lv_button + lv_image (instead of nesting `icon_btn`) so the binding
+ child element attaches directly to the `lv_button` view. Each instance carries
+ a `ref_value` int; when the global `subject_lamp` int matches that value the
+ button enters the checked state and lights up `#color_orange`. So with
+ `subject_lamp = 0`, Lamp 1 (ref_value=0) is on and the others are dark.
+
+ The component uses its own scoped `style_round_btn` rather than the one in
+ `icon_btn.xml`, since each component owns its own styles in this project.
+-->
+<component>
+	<styles>
+		<!-- Round dark button base, scoped to this component. -->
+		<style
+			name="style_round_btn"
+			bg_color="#color_btn"
+			bg_opa="100%"
+			radius="9999"
+			border_width="0"
+			outline_width="0"
+			shadow_width="0"
+			pad_all="0"
+			text_color="#color_white"
+		/>
+	</styles>
+
+	<api>
+		<prop name="label" type="string" default="Lamp" />
+		<prop name="ref_value" type="int" default="0" />
+	</api>
+
+	<view
+		extends="lv_obj"
+		width="content"
+		height="content"
+		flex_flow="column"
+		style_flex_main_place="space_between"
+		style_flex_cross_place="center"
+		style_bg_opa="0%"
+		style_border_width="0"
+		style_pad_all="0"
+	>
+		<lv_label text="$label">
+			<style name="style_caption" />
+		</lv_label>
+
+		<lv_button width="36" height="36" style_bg_color-checked="#color_orange">
+			<style name="style_round_btn" />
+			<lv_image align="center" src="img_lightbulb" />
+			<!-- Two-way coupling: this button is checked iff subject_lamp == ref_value -->
+			<bind_state_if_eq subject="subject_lamp" state="checked" ref_value="$ref_value" />
+			<subject_set_int_event subject="subject_lamp" trigger="clicked" value="$ref_value" />
+		</lv_button>
+	</view>
+</component>

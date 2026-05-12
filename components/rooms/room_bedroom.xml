@@ -1,0 +1,66 @@
+<!--
+ @title Bedroom room tab
+ @brief Dummy layout — Themperature, Lights, and Jalousie.
+
+ Extends `lv_tabview-tab` so the home screen can drop it in with `<room_bedroom />`.
+-->
+<component>
+	<previews>
+		<preview style_bg_color="0x333" width="800" height="480" />
+	</previews>
+	<view
+		width="100%"
+		height="content"
+		flex_flow="column"
+		style_pad_left="22"
+		style_pad_right="22"
+		style_pad_top="14"
+		style_pad_bottom="14"
+		style_pad_row="10"
+		style_bg_opa="0%"
+		style_border_width="0"
+	>
+		<section title="Themperature" subtitle="20°C">
+			<section-content name="temperature">
+				<lv_obj
+					width="100%"
+					height="content"
+					style_bg_opa="0%"
+					style_border_width="0"
+					style_pad_all="0"
+					flex_flow="row"
+					style_pad_column="18"
+				>
+					<dimmer flex_grow="1" title="Thermostat" subject="subject_thermostat" unit="°C" min="0" max="40" />
+					<labeled_icon label="Frost" src="img_snowflake" tint="#color_accent" />
+				</lv_obj>
+			</section-content>
+		</section>
+
+		<section title="Lights">
+			<section-content name="lights">
+				<dimmer title="Ceiling" subject="subject_dimmer2" unit="%" min="0" max="100" />
+
+				<lv_obj
+					width="100%"
+					height="content"
+					style_bg_opa="0%"
+					style_border_width="0"
+					style_pad_all="0"
+					flex_flow="row"
+					style_pad_column="16"
+				>
+					<lamp_cell label="Bed L" ref_value="20" />
+					<lamp_cell label="Bed R" ref_value="21" />
+					<lamp_cell label="Desk" ref_value="22" />
+				</lv_obj>
+			</section-content>
+		</section>
+
+		<section title="Jalousie">
+			<section-content name="jalousie">
+				<window_control title="Window" />
+			</section-content>
+		</section>
+	</view>
+</component>

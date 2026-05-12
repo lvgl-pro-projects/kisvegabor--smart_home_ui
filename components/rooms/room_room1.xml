@@ -1,0 +1,67 @@
+<!--
+ @title Room1 room tab
+ @brief Dummy layout — Lights + Wall Socket.
+
+ Dropped into a `<lv_tabview-tab>` on the home screen. This component is
+ instantiated multiple times (the original mock lists "Room1" three times);
+ each instance lives inside its own tab.
+-->
+<component>
+	<previews>
+		<preview style_bg_color="0x333" width="800" height="480" />
+	</previews>
+	<view
+		width="100%"
+		height="content"
+		flex_flow="column"
+		style_pad_left="22"
+		style_pad_right="22"
+		style_pad_top="14"
+		style_pad_bottom="14"
+		style_pad_row="10"
+		style_bg_opa="0%"
+		style_border_width="0"
+	>
+		<section title="Lights">
+			<section-content name="lights">
+				<dimmer
+					title="Ceiling"
+					subject="subject_dimmer1"
+					unit="%"
+					min="0"
+					max="100"
+				/>
+
+				<lv_obj
+					width="100%"
+					height="content"
+					style_bg_opa="0%"
+					style_border_width="0"
+					style_pad_all="0"
+					flex_flow="row"
+					style_pad_column="16"
+				>
+					<lamp_cell label="Lamp A" ref_value="30" />
+					<lamp_cell label="Lamp B" ref_value="31" />
+				</lv_obj>
+			</section-content>
+		</section>
+
+		<section title="Wall Socket">
+			<section-content name="wall_socket">
+				<lv_obj
+					width="100%"
+					height="content"
+					style_bg_opa="0%"
+					style_border_width="0"
+					style_pad_all="0"
+					flex_flow="row"
+					style_pad_column="16"
+				>
+					<labeled_icon label="Socket 1" src="img_power" tint="#color_purple" checked="true" />
+					<labeled_icon label="Socket 2" src="img_power" tint="#color_purple" />
+				</lv_obj>
+			</section-content>
+		</section>
+	</view>
+</component>

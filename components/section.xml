@@ -1,0 +1,79 @@
+<!--
+ @title Dashboard section template
+ @brief Title (with optional inline subtitle) above a content slot.
+
+ The right pane of the dashboard repeats the same "section header + content"
+ pattern four times: Themperature, Lights, Jalousie, Wall Socket. This
+ component captures that pattern once. The `title` prop is the bold section
+ header (styled with `style_section_title`), and the optional `subtitle` prop
+ sits beside it for the "18°C" tagline on the Themperature row — pass an empty
+ string for sections that don't need a subtitle.
+
+ The body is exposed as a named slot `content`. Callers populate it via
+ `<section-content>...</section-content>`, which keeps the screen file free of
+ repeated header markup.
+-->
+<component>
+	<previews>
+		<preview style_bg_color="0x222" />
+	</previews>
+
+	<styles>
+		<!-- Section header text, scoped to this component. -->
+		<style name="style_section_title1" text_color="#color_white" text_font="montserrat_22" pad_bottom="6" />
+		<!-- Muted inline subtitle (e.g. "18°C" beside Themperature). -->
+		<style name="style_section_subtitle" text_color="#color_muted" text_font="montserrat_14" pad_bottom="4" />
+	</styles>
+
+	<api>
+		<prop name="title" type="string" default="Section" />
+		<prop name="subtitle" type="string" default="" />
+		<slot name="content" />
+	</api>
+
+	<view
+		extends="lv_obj"
+		width="100%"
+		height="content"
+		flex_flow="column"
+		style_pad_row="6"
+		style_bg_opa="0%"
+		style_border_width="0"
+		style_outline_width="0"
+		style_shadow_width="0"
+		style_pad_all="0"
+	>
+		<!-- Header row: bold title plus a muted subtitle aligned to its baseline -->
+		<lv_obj
+			width="100%"
+			height="content"
+			flex_flow="row"
+			style_pad_column="8"
+			style_flex_cross_place="end"
+			style_bg_opa="0%"
+			style_border_width="0"
+			style_outline_width="0"
+			style_pad_all="0"
+		>
+			<lv_label text="$title">
+				<style name="style_section_title1" />
+			</lv_label>
+			<lv_label text="$subtitle">
+				<style name="style_section_subtitle" />
+			</lv_label>
+		</lv_obj>
+
+		<!-- Slot anchor: callers inject their own children here. -->
+		<lv_obj
+			name="content"
+			width="100%"
+			height="content"
+			flex_flow="column"
+			style_pad_row="8"
+			style_bg_opa="0%"
+			style_border_width="0"
+			style_outline_width="0"
+			style_pad_all="0"
+		/>
+	</view>
+</component>

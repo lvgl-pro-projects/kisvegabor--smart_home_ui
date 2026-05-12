@@ -1,0 +1,42 @@
+<!--
+ @title Smart-home dashboard
+ @brief Tabbed home screen — one room component per tab.
+
+ The screen is a single `lv_tabview` with the tab bar on the left. Each room
+ lives in its own component under `components/rooms/` and is dropped inside a
+ `<lv_tabview-tab>` here. "Holle" is the active tab and carries the full
+ control set; the other rooms hold dummy layouts. Reference mock:
+ https://inediapps.com/blog/smarthome/neo-home-without-plan.jpg
+-->
+<screen>
+	<view width="800" height="480" style_bg_color="#color_bg" style_bg_opa="100%" style_pad_all="0">
+		<lv_tabview width="100%" height="100%" tab_bar_position="left" style_bg_opa="0">
+			<lv_tabview-tab_bar style_bg_opa="0" style_text_color="#color_white" width="150" />
+
+			<lv_tabview-tab text="Holle">
+				<room_holle />
+			</lv_tabview-tab>
+			<lv_tabview-tab text="Kitchen">
+				<room_kitchen />
+			</lv_tabview-tab>
+			<lv_tabview-tab text="Bedroom">
+				<room_bedroom />
+			</lv_tabview-tab>
+			<lv_tabview-tab text="Room1">
+				<room_room1 />
+			</lv_tabview-tab>
+			<lv_tabview-tab text="Room2">
+				<room_room2 />
+			</lv_tabview-tab>
+			<lv_tabview-tab text="Room1">
+				<room_room1 />
+			</lv_tabview-tab>
+			<lv_tabview-tab text="Room2">
+				<room_room2 />
+			</lv_tabview-tab>
+			<lv_tabview-tab text="Room1">
+				<room_room1 />
+			</lv_tabview-tab>
+		</lv_tabview>
+	</view>
+</screen>
